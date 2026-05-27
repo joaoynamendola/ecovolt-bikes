@@ -1,0 +1,26 @@
+.formulario {
+  --background: #f6faf8;
+}
+
+ion-card {
+  border-radius: 8px;
+  margin: 0;
+}
+
+ion-card-title {
+  color: var(--ion-color-primary);
+}
+
+ion-list {
+  background: transparent;
+}
+
+.acoes {
+  margin-top: 20px;
+}
+
+ion-note {
+  display: block;
+  font-weight: 700;
+  margin-top: 14px;
+}

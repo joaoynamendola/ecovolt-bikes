@@ -1,0 +1,405 @@
+.tela-inicial {
+  --background: #f2f8f4;
+  text-align: center;
+}
+
+ion-header ion-title {
+  font-weight: 800;
+  font-style: italic;
+}
+
+.titulo-app {
+  align-items: center;
+  display: inline-flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.titulo-app img {
+  height: 24px;
+  object-fit: contain;
+  width: auto;
+}
+
+.admin-link {
+  align-items: center;
+  color: #ffffff;
+  display: inline-flex;
+  font-size: 0.82rem;
+  font-style: normal;
+  font-weight: 500;
+  gap: 8px;
+  letter-spacing: 0;
+  padding-right: 8px;
+}
+
+.admin-link__icon {
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  display: inline-block;
+  height: 28px;
+  position: relative;
+  width: 28px;
+}
+
+.admin-link__icon::before {
+  background: currentColor;
+  border-radius: 50%;
+  content: "";
+  height: 8px;
+  left: 50%;
+  position: absolute;
+  top: 6px;
+  transform: translateX(-50%);
+  width: 8px;
+}
+
+.admin-link__icon::after {
+  background: currentColor;
+  border-radius: 10px 10px 0 0;
+  bottom: 5px;
+  content: "";
+  height: 8px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 15px;
+}
+
+.hero {
+  align-items: center;
+  background: #06130d;
+  color: #ffffff;
+  display: flex;
+  min-height: 470px;
+  padding: 34px 18px 44px;
+  position: relative;
+  overflow: hidden;
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero__slide,
+  .hero__shade {
+    inset: 0;
+    position: absolute;
+  }
+
+  .hero__slide {
+    animation: heroFade 14s ease-in-out infinite;
+    background-position: center;
+    background-size: cover;
+    opacity: 0;
+    transform: scale(1.02);
+  }
+
+  .hero__slide--park {
+    background-image: url("/assets/hero-park-ebike.png");
+  }
+
+  .hero__slide--city {
+    animation-delay: 7s;
+    background-image: url("/assets/hero-city-ebike.png");
+  }
+
+  .hero__shade {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.78));
+    z-index: 1;
+  }
+
+  .hero__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+    animation: gridMove 8s linear infinite;
+    z-index: 2;
+  }
+
+  .hero__scanline {
+    position: absolute;
+    left: -28%;
+    right: -28%;
+    height: 48px;
+    animation: scanline 6s linear infinite;
+    z-index: 3;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 16px 0;
+      background: linear-gradient(90deg, rgba(0, 229, 255, 0.42), rgba(0, 229, 255, 0.62), rgba(0, 229, 255, 0.42));
+      clip-path: polygon(
+        0 46%,
+        10% 46%,
+        13% 12%,
+        17% 82%,
+        22% 44%,
+        35% 44%,
+        39% 76%,
+        43% 20%,
+        48% 54%,
+        61% 54%,
+        65% 18%,
+        69% 86%,
+        74% 48%,
+        100% 48%
+      );
+    }
+  }
+}
+
+.hero-overlay {
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  max-width: 720px;
+  position: relative;
+  z-index: 4;
+}
+
+h1 {
+  color: #ffffff;
+  font-size: 3.1rem;
+  font-weight: bold;
+  margin: 18px 0 10px;
+}
+
+.hero-title-continuation {
+  font-style: normal;
+  font-weight: 800;
+}
+
+.hero-title-highlight {
+  color: #7dd3fc;
+}
+
+p {
+  color: inherit;
+  line-height: 1.5;
+  margin: 0 auto;
+  max-width: 680px;
+}
+
+.detalhe-card p {
+  margin-top: 24px;
+}
+
+.avaliacao-card__texto {
+  color: #26362f;
+}
+
+.avaliacao-card p {
+  margin: 42px auto 0;
+  text-align: center;
+}
+
+.hero p {
+  font-size: 1.08rem;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.acoes ion-button {
+  display: inline-flex;
+  justify-content: center;
+  --padding-start: 18px;
+  --padding-end: 18px;
+}
+
+.acao-button {
+  min-width: 190px;
+  position: relative;
+}
+
+.acao-button::part(native) {
+  justify-content: center;
+  position: relative;
+}
+
+.acao-button ion-icon {
+  left: 16px;
+  position: absolute;
+}
+
+.acao-button span {
+  text-align: center;
+  width: 100%;
+}
+
+.cadastrar-produto-button {
+  --background: #000000;
+  --border-color: #ffffff;
+  --border-style: solid;
+  --border-width: 1px;
+  --color: #ffffff;
+}
+
+.hero-logo {
+  display: block;
+  height: auto;
+  margin: 22px auto 0;
+  max-width: 170px;
+  width: 34%;
+}
+
+.indicadores {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  margin: -32px auto 28px;
+  max-width: 920px;
+  padding: 0 16px;
+}
+
+.indicadores ion-card {
+  background: #ffffff;
+  border-radius: 8px;
+  margin: 0;
+}
+
+.indicadores ion-card-title {
+  color: var(--ion-color-primary);
+  display: block;
+  font-size: 1.35rem;
+  padding-top: 14px;
+  text-align: center;
+}
+
+.secao,
+.avaliacoes {
+  margin: 0 auto;
+  max-width: 980px;
+  padding: 18px 16px 34px;
+}
+
+.titulo-secao span {
+  color: #0f3d2c;
+  display: block;
+  font-size: clamp(1.45rem, 4vw, 2.2rem);
+  font-weight: 800;
+  margin: 4px auto 24px;
+}
+
+.qualidade {
+  color: #1b2a24;
+  margin: 0 auto;
+  max-width: 980px;
+  padding: 18px 16px 42px;
+  text-align: left;
+}
+
+.qualidade__selo {
+  align-items: center;
+  color: #0f3d2c;
+  display: flex;
+  font-size: 0.72rem;
+  font-weight: 800;
+  gap: 12px;
+  letter-spacing: 0.24em;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.qualidade__selo span {
+  background: currentColor;
+  display: inline-block;
+  height: 2px;
+  width: 38px;
+}
+
+.qualidade h2 {
+  color: #14211c;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.02;
+  margin: 0 0 20px;
+  max-width: 720px;
+}
+
+.qualidade p {
+  color: #66736d;
+  font-size: 1rem;
+  line-height: 1.55;
+  margin: 0 0 18px;
+  max-width: 620px;
+}
+
+.qualidade__imagens {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 36px;
+}
+
+.qualidade__imagens img {
+  aspect-ratio: 1 / 1.45;
+  border-radius: 8px;
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.sobre-projeto-button {
+  --background: #f2f8f4;
+  --box-shadow: none;
+  --color: var(--ion-color-primary);
+  display: block;
+  margin: 14px auto 30px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  width: fit-content;
+}
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: 2.45rem;
+  }
+
+  .acoes ion-button {
+    width: 100%;
+  }
+
+  .indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  .qualidade {
+    padding-top: 8px;
+  }
+
+  .qualidade__imagens {
+    gap: 12px;
+  }
+
+}
+
+@keyframes heroFade {
+  0%,
+  42% {
+    opacity: 1;
+  }
+
+  50%,
+  92% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}

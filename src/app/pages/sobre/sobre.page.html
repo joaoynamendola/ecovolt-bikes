@@ -1,0 +1,70 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Sobre o projeto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding sobre">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>EcoVolt</ion-card-title>
+      <ion-card-subtitle>App mobile para venda de bicicletas eletricas</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p>
+        O EcoVolt resolve a necessidade de organizar e consultar bicicletas
+        eletricas disponiveis para venda, com dados persistidos localmente
+        mesmo ao fechar o aplicativo.
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Tecnologias utilizadas</ion-card-title>
+    </ion-card-header>
+
+    <ion-list>
+      <ion-item *ngFor="let tecnologia of tecnologias">
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        <ion-label>{{ tecnologia }}</ion-label>
+      </ion-item>
+    </ion-list>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Estrutura do projeto</ion-card-title>
+    </ion-card-header>
+
+    <ion-list>
+      <ion-item *ngFor="let item of estrutura">
+        <ion-icon name="folder-outline" slot="start" color="secondary"></ion-icon>
+        <ion-label>{{ item }}</ion-label>
+      </ion-item>
+    </ion-list>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Banco de dados</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p>
+        Para rodar bem com ionic serve, o app usa IndexedDB, banco local do
+        navegador. A estrutura foi separada no DatabaseService para facilitar a
+        migracao para SQLite em APK, mantendo a mesma responsabilidade de
+        persistencia.
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-button expand="block" color="secondary" routerLink="/produtos">
+    Abrir catalogo
+  </ion-button>
+</ion-content>

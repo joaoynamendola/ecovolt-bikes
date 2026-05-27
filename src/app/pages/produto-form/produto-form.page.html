@@ -1,0 +1,74 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/produtos"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ editando ? 'Editar produto' : 'Novo produto' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding formulario">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ editando ? 'Atualizar bicicleta' : 'Cadastrar bicicleta eletrica' }}</ion-card-title>
+      <ion-card-subtitle>Campos obrigatorios para o CRUD do EcoVolt</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-list lines="full">
+        <ion-item>
+          <ion-input label="Nome" labelPlacement="stacked" required [(ngModel)]="produto.nome"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input label="Categoria" labelPlacement="stacked" required [(ngModel)]="produto.categoria"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input label="Descricao" labelPlacement="stacked" required [(ngModel)]="produto.descricao"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input label="Preco" labelPlacement="stacked" type="number" required [(ngModel)]="produto.preco"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input label="Potencia" labelPlacement="stacked" required placeholder="Ex.: 500W" [(ngModel)]="produto.potencia"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input label="Bateria" labelPlacement="stacked" required placeholder="Ex.: 48V 18Ah" [(ngModel)]="produto.bateria"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input label="Autonomia" labelPlacement="stacked" required placeholder="Ex.: Ate 45 km" [(ngModel)]="produto.autonomia"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input label="URL da imagem" labelPlacement="stacked" required [(ngModel)]="produto.imagem"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input label="Estoque" labelPlacement="stacked" type="number" required [(ngModel)]="produto.estoque"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-toggle [(ngModel)]="produto.destaque">Produto em destaque</ion-toggle>
+        </ion-item>
+      </ion-list>
+
+      <ion-note color="danger" *ngIf="erro">{{ erro }}</ion-note>
+
+      <div class="acoes">
+        <ion-button expand="block" color="secondary" (click)="salvar()">
+          <ion-icon name="save-outline" slot="start"></ion-icon>
+          Salvar
+        </ion-button>
+
+        <ion-button expand="block" fill="outline" color="medium" routerLink="/produtos">
+          Cancelar
+        </ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

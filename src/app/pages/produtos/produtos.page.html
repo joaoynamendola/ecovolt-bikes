@@ -1,0 +1,98 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="titulo-produtos">
+        EcoVolt
+        <img src="assets/dead5ad1-129c-4cba-b74a-3ac7800002ce.png" alt="Logo EcoVolt" />
+      </span>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding catalogo">
+  <section class="cabecalho-admin">
+    <div class="selo-admin">
+      <ion-icon name="lock-closed-outline"></ion-icon>
+      Área administrativa
+    </div>
+    <h1>Gerencie o catálogo EcoVolt:</h1>
+    <p>
+      Cadastre, edite, busque e remova bicicletas eletricas exibidas no app.
+    </p>
+    <ion-button class="novo-produto-button" color="secondary" routerLink="/produtos/novo">
+      <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+      <span>Novo produto</span>
+    </ion-button>
+  </section>
+
+  <ion-searchbar placeholder="Buscar por nome, categoria ou autonomia" [(ngModel)]="termoBusca" animated="true"></ion-searchbar>
+
+  <div class="categorias-filtro" aria-label="Filtrar por categoria">
+    <button
+      type="button"
+      *ngFor="let categoria of categoriasFiltro"
+      [class.ativa]="categoriaSelecionada === categoria"
+      (click)="selecionarCategoria(categoria)"
+    >
+      {{ categoria }}
+    </button>
+  </div>
+
+  <div class="produtos-info" *ngIf="produtosFiltrados.length">
+    <span class="produtos-count">
+      <strong>{{ produtosFiltrados.length }}</strong>
+      {{ produtosFiltrados.length === 1 ? 'produto' : 'produtos' }}
+    </span>
+  </div>
+
+  <div class="produtos-grid" *ngIf="produtosFiltrados.length; else vazio">
+    <ion-card 
+      class="produto-card"
+      *ngFor="let produto of produtosFiltrados" 
+      button 
+      [routerLink]="['/produtos', produto.id]"
+    >
+      <div class="produto-imagem">
+        <img [src]="produto.imagem" [alt]="produto.nome" />
+        <img class="marca-dagua" src="assets/b0e575e9-e5a6-429d-b1fd-3e7828f12afa.png" alt="" aria-hidden="true" />
+      </div>
+
+      <ion-card-header>
+        <div class="linha-card">
+          <ion-card-subtitle>{{ produto.categoria }} • {{ produto.potencia }}</ion-card-subtitle>
+          <ion-badge [color]="produto.estoque > 0 ? 'success' : 'medium'">
+            {{ produto.estoque > 0 ? 'Disponivel' : 'Sem estoque' }}
+          </ion-badge>
+        </div>
+        <ion-card-title>{{ produto.nome }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p>{{ produto.descricao }}</p>
+        <div class="detalhes">
+          <span><ion-icon name="battery-charging-outline"></ion-icon>{{ produto.bateria }}</span>
+          <span><ion-icon name="speedometer-outline"></ion-icon>{{ produto.autonomia }}</span>
+        </div>
+        <div class="card-footer">
+          <strong>{{ produto.preco | currency:'BRL':'symbol':'1.2-2' }}</strong>
+          <div class="produto-card__rating">
+            <ion-icon name="star"></ion-icon>
+            <span>{{ produto.rating ?? 4.5 }}</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <ng-template #vazio>
+    <div class="vazio">
+      <ion-icon name="search-outline"></ion-icon>
+      <h2>Nenhum produto encontrado</h2>
+      <p>Cadastre uma bicicleta ou ajuste o termo de busca.</p>
+      <ion-button routerLink="/produtos/novo" color="secondary">Cadastrar produto</ion-button>
+    </div>
+  </ng-template>
+</ion-content>

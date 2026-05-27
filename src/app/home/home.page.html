@@ -1,0 +1,172 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>
+      <span class="titulo-app">
+        EcoVolt
+        <img src="assets/dead5ad1-129c-4cba-b74a-3ac7800002ce.png" alt="Logo EcoVolt" />
+      </span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <span class="admin-link">
+        <span class="admin-link__icon" aria-hidden="true"></span>
+        <span>ÁREA ADMIN</span>
+      </span>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="tela-inicial">
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero__slide hero__slide--park" aria-hidden="true"></div>
+      <div class="hero__slide hero__slide--city" aria-hidden="true"></div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="hero__grid"></div>
+      <div class="hero__scanline"></div>
+    </div>
+    <div class="hero-overlay">
+      <h1>
+        <em>EcoVolt.</em>
+        <span class="hero-title-continuation">
+          Pedale o <span class="hero-title-highlight">Futuro.</span>
+        </span>
+      </h1>
+
+      <p>
+        Bicicletas elétricas para quem quer ir mais longe, com mais liberdade
+        e zero emissões.
+      </p>
+
+      <div class="acoes">
+        <ion-button class="acao-button" color="secondary" routerLink="/produtos">
+          <ion-icon name="bicycle-outline" slot="start"></ion-icon>
+          <span>Ver catálogo</span>
+        </ion-button>
+
+        <ion-button class="acao-button cadastrar-produto-button" routerLink="/produtos/novo">
+          <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+          <span>Cadastrar produto</span>
+        </ion-button>
+      </div>
+      <img
+        class="hero-logo"
+        src="assets/dead5ad1-129c-4cba-b74a-3ac7800002ce.png"
+        alt="Logo EcoVolt"
+      />
+    </div>
+  </section>
+
+  <div class="indicadores">
+    <ion-card *ngFor="let item of indicadores">
+      <ion-card-title>{{ item.valor }}</ion-card-title>
+      <ion-card-content>{{ item.rotulo }}</ion-card-content>
+    </ion-card>
+  </div>
+
+  <section class="secao">
+    <div class="titulo-secao">
+      <span>Experiência EcoVolt:</span>
+    </div>
+
+    <div class="painel-icones">
+      <button
+        *ngFor="let item of caracteristicas"
+        class="icone-card"
+        [ngClass]="'icone-card--' + item.icone"
+        type="button"
+        (click)="abrirCaracteristica(item)"
+      >
+        <span
+          class="icone-card__desenho icone-card__sprite"
+          [ngClass]="'icone-card__sprite--' + item.icone"
+          aria-hidden="true"
+        ></span>
+        <span class="icone-card__titulo">{{ item.titulo }}</span>
+        <span class="icone-card__barra"></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="qualidade">
+    <div class="qualidade__selo">
+      <span></span>
+      Qualidade
+    </div>
+    <h2>Testamos cada detalhe antes da sua próxima pedalada.</h2>
+    <p>
+      Na EcoVolt, conforto, autonomia e segurança são avaliados para que cada
+      bicicleta entregue uma experiência confiável no uso diário.
+    </p>
+    <p>
+      Do acelerador à bateria, selecionamos componentes preparados para trajetos
+      urbanos, subidas e deslocamentos mais longos.
+    </p>
+
+    <div class="qualidade__imagens">
+      <img src="assets/qualidade-acelerador.png" alt="Acelerador EcoVolt em detalhe" />
+      <img src="assets/feature-bateria.png" alt="Bateria EcoVolt em detalhe" />
+    </div>
+  </section>
+
+  <div
+    *ngIf="caracteristicaSelecionada"
+    class="detalhe-backdrop"
+    role="presentation"
+    (click)="fecharCaracteristica()"
+  >
+    <article
+      class="detalhe-card"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="caracteristicaSelecionada.titulo"
+      (click)="$event.stopPropagation()"
+    >
+      <header class="detalhe-card__header">
+        <span class="detalhe-card__icone">
+          <span
+            class="icone-card__desenho icone-card__sprite"
+            [ngClass]="'icone-card__sprite--' + caracteristicaSelecionada.icone"
+            aria-hidden="true"
+          ></span>
+        </span>
+        <h3>{{ caracteristicaSelecionada.titulo }}</h3>
+        <button class="detalhe-card__fechar" type="button" aria-label="Fechar" (click)="fecharCaracteristica()">
+          &times;
+        </button>
+      </header>
+      <img [src]="caracteristicaSelecionada.imagem" [alt]="caracteristicaSelecionada.titulo" />
+      <p>{{ caracteristicaSelecionada.texto }}</p>
+    </article>
+  </div>
+
+  <section class="avaliacoes">
+    <h2>Quem vai com EcoVolt:</h2>
+
+    <div class="avaliacoes__carrossel">
+      <button class="avaliacoes__nav" type="button" aria-label="Avaliação anterior" (click)="avaliacaoAnterior()">
+        ‹
+      </button>
+
+      <div class="avaliacoes__lista" [ngClass]="animacaoAvaliacoes">
+        <article class="avaliacao-card" *ngFor="let item of avaliacoesVisiveis">
+          <div class="avaliacao-card__topo">
+            <span class="avaliacao-card__avatar">{{ item.iniciais }}</span>
+            <span class="avaliacao-card__estrelas" aria-label="5 estrelas">★★★★★</span>
+            <p class="avaliacao-card__texto">
+              "{{ item.texto }} <strong>{{ item.destaque }}</strong>"
+            </p>
+          </div>
+          <footer>{{ item.nome }}</footer>
+        </article>
+      </div>
+
+      <button class="avaliacoes__nav" type="button" aria-label="Próxima avaliação" (click)="proximaAvaliacao()">
+        ›
+      </button>
+    </div>
+  </section>
+
+  <ion-button class="sobre-projeto-button" routerLink="/sobre">
+    Sobre o projeto
+  </ion-button>
+</ion-content>
