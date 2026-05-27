@@ -1,7 +1,7 @@
 # EcoVolt
 
 Aplicativo mobile desenvolvido com Ionic e Angular para a disciplina de
-Programacao para Dispositivos Moveis.
+Programacao para Dispositivos Moveis, em conjunto com Ernandes Lorran.
 
 ## Tema
 
